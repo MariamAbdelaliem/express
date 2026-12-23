@@ -1,0 +1,16 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/user
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Mariam\",\r
+
+    \  \"age\": 22,\r
+
+    \  \"email\": \"mariam@example.com\"\r
+
+    }"
+order: 1000

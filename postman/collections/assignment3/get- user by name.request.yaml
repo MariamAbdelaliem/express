@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/user/getByName?name=Mariam
+method: GET
+queryParams:
+  name: Mariam
+order: 5000

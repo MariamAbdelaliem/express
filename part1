@@ -1,0 +1,29 @@
+Part 1: Node Internals
+
+1. What is the Node.js Event Loop?
+The Event Loop is the core mechanism that enables Node.js to perform non-blocking, asynchronous I/O operations despite JavaScript executing on a single thread. It runs continuously, checking the Call Stack and various queues (such as timers, poll, and check phases), and pushes ready callbacks onto the Call Stack whenever the stack becomes empty.
+
+2. What is Libuv and What Role Does It Play in Node.js?
+Libuv is a cross-platform C library that gives Node.js its asynchronous I/O capabilities. It manages the Event Loop, abstracts OS-level asynchronous operations (like networking and file system events), and provides a Thread Pool for tasks that cannot be handled asynchronously by the OS directly.
+
+3. How Does Node.js Handle Asynchronous Operations Under the Hood?
+- JavaScript initiates an asynchronous operation and passes a callback function.
+- If the operation supports OS-level non-blocking I/O (such as network sockets), Libuv registers it with the OS event notification mechanism (such as epoll, kqueue, or IOCP).
+- If the operation requires background work or lacks a native non-blocking OS API (such as certain fs, crypto, or dns.lookup tasks), Libuv offloads it to a worker thread in the Thread Pool.
+- Once the operation completes, its callback is queued in the appropriate Event Loop phase queue and executed on the main thread once the Call Stack is clear.
+
+4. What is the Difference Between the Call Stack, Event Queue, and Event Loop in Node.js?
+- Call Stack: A LIFO (Last-In, First-Out) data structure that tracks currently executing functions.
+- Event Queue (Callback Queue): A queue holding callbacks from completed asynchronous operations waiting to be executed.
+- Event Loop: A continuous loop that monitors the Call Stack and queues, moving callbacks from the queues to the Call Stack when the stack is empty.
+
+5. What is the Node.js Thread Pool and How to Set the Thread Pool Size?
+The Thread Pool is a pool of background worker threads managed by Libuv (default size: 4 threads) used to execute heavier or potentially blocking operations such as certain file system (fs) methods, cryptographic (crypto) operations, and compression (zlib).
+You can configure its size using the UV_THREADPOOL_SIZE environment variable before starting the application (typically between 1 and 128, depending on system limits):
+- Linux / macOS: UV_THREADPOOL_SIZE=8 node app.js
+- Windows (CMD): set UV_THREADPOOL_SIZE=8 && node app.js
+- Inside code (before modules use the thread pool): process.env.UV_THREADPOOL_SIZE = "8";
+
+6. How Does Node.js Handle Blocking and Non-Blocking Code Execution?
+- Non-Blocking Code: Starts an operation and immediately moves on to the next line without waiting for it to finish; once complete, its callback is handled by the Event Loop. This keeps the main thread responsive.
+- Blocking Code: Halts execution on the current thread (blocking the Event Loop) until the operation finishes, such as using synchronous APIs (*Sync) or heavy synchronous CPU computations.

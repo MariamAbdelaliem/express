@@ -1,0 +1,10 @@
+# Use this workspace to collaborate
+workspace:
+  id: 88420437-f305-4543-865c-ae656abe6ba2
+
+localResources:
+  specs:
+    - ../postman/specs/assignment3/assignment3.json
+resourceNameMappings:
+  specs:
+    - ../postman/specs/assignment3/assignment3.json: assignment3

@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/user/filter?minAge=20
+method: GET
+queryParams:
+  minAge: "20"
+order: 3000

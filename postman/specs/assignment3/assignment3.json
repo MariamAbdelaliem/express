@@ -1,0 +1,110 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "assignment3",
+    "version": "1.0.0",
+    "description": ""
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ],
+  "paths": {
+    "/user": {
+      "post": {
+        "summary": "post-add user",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "age": {
+                    "type": "integer"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                }
+              },
+              "example": {
+                "name": "Mariam",
+                "age": 22,
+                "email": "mariam@example.com"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "get user by id",
+        "responses": {}
+      }
+    },
+    "/user/filter": {
+      "get": {
+        "summary": "get filter users by minge",
+        "parameters": [
+          {
+            "name": "minAge",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 20
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/getByName": {
+      "get": {
+        "summary": "get all users",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Mariam"
+          }
+        ],
+        "responses": {}
+      }
+    },
+    "/user/1": {
+      "patch": {
+        "summary": "patch- update user",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "age": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "age": 23
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "delete-delete user",
+        "responses": {}
+      }
+    }
+  }
+}
